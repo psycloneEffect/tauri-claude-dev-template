@@ -1,0 +1,35 @@
+# TypeScript / Vite
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.eslintcache
+*.log
+
+# Rust / Tauri
+/src-tauri/target/
+/src-tauri/gen/schemas/
+# scripts/build-sidecar.js が作る Python の実行ファイル
+/src-tauri/binaries/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+/python/build/
+/python/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example

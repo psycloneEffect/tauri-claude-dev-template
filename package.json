@@ -1,0 +1,43 @@
+{
+  "name": "tauri-ai-dev-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI駆動開発用 Tauri（TypeScript + Rust + Python）テンプレート",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri",
+    "vite:dev": "vite",
+    "vite:build": "vite build",
+    "sidecar:build": "node scripts/build-sidecar.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:web": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run vite:build",
+    "check:python": "cd python && uv run ruff check && uv run ruff format --check && uv run mypy && uv run pytest",
+    "check:rust": "npm run sidecar:build && cd src-tauri && cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked",
+    "check": "npm run check:web && npm run check:python && npm run check:rust"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tauri-apps/cli": "^2.13.1",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0"
+  }
+}

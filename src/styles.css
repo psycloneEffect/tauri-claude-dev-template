@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+textarea,
+button {
+  font: inherit;
+  padding: 0.5rem;
+}
+
+button {
+  justify-self: start;
+}
+
+#result[data-state='error'] {
+  color: light-dark(#b00020, #ff8a80);
+}

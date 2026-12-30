@@ -1,0 +1,7 @@
+{
+  "request": { "command": "no_such_command", "payload": {} },
+  "response": {
+    "status": "error",
+    "error": { "code": "unknown_command", "message": "unknown command: no_such_command" }
+  }
+}

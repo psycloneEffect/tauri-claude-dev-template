@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "メインウィンドウの権限。sidecar は Rust からだけ起動するため、shell の権限は与えない",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

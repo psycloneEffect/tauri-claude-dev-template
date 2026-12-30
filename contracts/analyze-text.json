@@ -1,0 +1,10 @@
+{
+  "request": {
+    "command": "analyze_text",
+    "payload": { "text": "Hello Tauri\nこんにちは 🦀" }
+  },
+  "response": {
+    "status": "ok",
+    "data": { "characters": 19, "words": 4, "lines": 2 }
+  }
+}

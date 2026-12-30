@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 README（セットアップと使い方）
+    url: https://github.com/OWNER/REPO#readme
+    about: Issue を作る前にセットアップ手順と使い方を確認してください

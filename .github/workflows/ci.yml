@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Tauri system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential file libayatana-appindicator3-dev librsvg2-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev patchelf
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          working-directory: python
+
+      # rust-toolchain.toml と同じ stable + rustfmt / clippy を入れる
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - run: uv sync --locked
+        working-directory: python
+
+      - name: TypeScript (tsc / ESLint / Prettier / Vitest / Vite)
+        run: npm run check:web
+
+      - name: Python (Ruff / mypy / pytest)
+        run: npm run check:python
+
+      # sidecar をビルドしてから、Rust と Python をつなぐ結合テストまで実行する
+      - name: Rust (rustfmt / Clippy / cargo test)
+        run: npm run check:rust
