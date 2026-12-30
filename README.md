@@ -1,4 +1,4 @@
-# tauri-ai-dev-template
+# tauri-claude-dev-template
 
 AI駆動開発（Claude Code × Issue 駆動）用の **Tauri（TypeScript + Rust + Python）** リポジトリテンプレート。
 
@@ -7,7 +7,7 @@ AI駆動開発（Claude Code × Issue 駆動）用の **Tauri（TypeScript + Rus
 ## このテンプレートから新しいリポジトリを作る
 
 ```bash
-gh repo create <新しいリポジトリ名> --private --template psycloneEffect/tauri-ai-dev-template --clone
+gh repo create <新しいリポジトリ名> --private --template psycloneEffect/tauri-claude-dev-template --clone
 cd <新しいリポジトリ名>
 
 # ラベルと ruleset「claude_rules」を作る（テンプレートからは引き継がれないため）
