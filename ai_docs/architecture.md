@@ -41,6 +41,9 @@ TODO: このアプリが何をするか（1〜3 行）。
 ├── scripts/build-sidecar.js   # Python を実行ファイルにして src-tauri/binaries/ に置く
 ├── package.json / vite.config.ts / tsconfig.json / eslint.config.js
 ├── rust-toolchain.toml
+├── .claude/
+│   ├── agents/                # 言語ごとの担当などのサブエージェント
+│   └── poly/                  # 3 言語の検証をまとめて実行するスクリプト
 ├── .github/
 │   ├── ISSUE_TEMPLATE/        # 開発・バグ・調査・RFC・移行
 │   ├── workflows/             # ci.yml / claude-code-support.yml

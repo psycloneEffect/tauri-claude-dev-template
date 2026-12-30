@@ -80,6 +80,9 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 ├── scripts/build-sidecar.js   # Python を実行ファイルにして src-tauri/binaries/ に置く
 ├── package.json / vite.config.ts / tsconfig.json / eslint.config.js
 ├── rust-toolchain.toml
+├── .claude/
+│   ├── agents/                # 言語ごとの担当などのサブエージェント
+│   └── poly/                  # 3 言語の検証をまとめて実行するスクリプト
 ├── .github/
 │   ├── ISSUE_TEMPLATE/        # 開発・バグ・調査・RFC・移行
 │   ├── workflows/             # ci.yml / claude-code-support.yml
@@ -99,6 +102,26 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 2. `python/src/sidecar/` に処理を書き、`protocol.py` の `HANDLERS` に登録する
 3. `src-tauri/src/commands.rs` にコマンドを書き、`lib.rs` の `generate_handler!` に登録する
 4. `src/api.ts` に呼び出しと応答の型ガードを書く
+
+## サブエージェントで 3 言語をまとめて変更する
+
+Claude Code への指示の先頭に接頭辞を付けると、言語ごとの担当サブエージェントに並行して任せられる。手順は `CLAUDE.md` の「サブエージェントへの委譲」にある。
+
+```text
+all: テキスト集計に段落数を追加して画面に表示して
+py,rs: 標準エラーに出すログの形式を揃えて
+ts: 集計結果の表示を表形式にして
+```
+
+検証は次のコマンドでまとめて実行できる。`run check` の内容は `npm run check` と同じで、失敗と未検証（ツールがないなど）を言語とタスクごとに分けて表示する。
+
+```bash
+uv run --no-project .claude/poly/poly.py run check                # 3 言語の検証
+uv run --no-project .claude/poly/poly.py run check --lang python  # 言語を限定
+uv run --no-project .claude/poly/poly.py doctor                   # 設定の食い違いを検査
+```
+
+`package.json` の `check:*` を変えたら、`.claude/poly/languages.json` も合わせる。言語を増やすときは、`languages.json`、`.claude/agents/<言語>-engineer.md`、`CLAUDE.md` の表に追加し、`doctor` で確認する。
 
 ## CI と配布物のビルド
 
