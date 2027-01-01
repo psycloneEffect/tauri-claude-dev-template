@@ -1,4 +1,4 @@
-# tauri-ai-dev-template
+# tauri-claude-dev-template
 
 AI駆動開発（Claude Code × Issue 駆動）用の **Tauri（TypeScript + Rust + Python）** リポジトリテンプレート。
 
@@ -7,7 +7,7 @@ AI駆動開発（Claude Code × Issue 駆動）用の **Tauri（TypeScript + Rus
 ## このテンプレートから新しいリポジトリを作る
 
 ```bash
-gh repo create <新しいリポジトリ名> --private --template psycloneEffect/tauri-ai-dev-template --clone
+gh repo create <新しいリポジトリ名> --private --template psycloneEffect/tauri-claude-dev-template --clone
 cd <新しいリポジトリ名>
 
 # ラベルと ruleset「claude_rules」を作る（テンプレートからは引き継がれないため）
@@ -59,39 +59,10 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 
 ## 構成
 
-```text
-.
-├── index.html / src/          # 画面（TypeScript）
-├── test/                      # 画面のテスト
-├── src-tauri/
-│   ├── src/commands.rs        # 画面から呼ぶコマンド
-│   ├── src/sidecar.rs         # Python との通信
-│   ├── src/error.rs           # 画面に返すエラー
-│   ├── tests/sidecar.rs       # 実際の sidecar を使う結合テスト
-│   ├── capabilities/          # 画面に与える権限
-│   ├── icons/
-│   └── tauri.conf.json
-├── python/
-│   ├── src/sidecar/           # 計算処理（パッケージ名 sidecar）
-│   ├── tests/
-│   ├── entry.py               # PyInstaller の入口
-│   └── pyproject.toml / uv.lock
-├── contracts/                 # 言語間でやり取りする JSON の例（3 言語のテストが読む）
-├── scripts/build-sidecar.js   # Python を実行ファイルにして src-tauri/binaries/ に置く
-├── package.json / vite.config.ts / tsconfig.json / eslint.config.js
-├── rust-toolchain.toml
-├── .github/
-│   ├── ISSUE_TEMPLATE/        # 開発・バグ・調査・RFC・移行
-│   ├── workflows/             # ci.yml / claude-code-support.yml
-│   ├── dependabot.yml
-│   └── pull_request_template.md
-├── ai_docs/                   # Claude Code に渡す文脈と作業成果物
-├── docs/                      # ワークフローのガイドと Issue 例
-├── scripts/bootstrap-repo.sh  # ラベルと ruleset を作る
-└── CLAUDE.md
-```
+画面は `src/`（TypeScript）、アプリ本体は `src-tauri/`（Rust）、計算処理は `python/`（Python）、言語間でやり取りするデータの例は `contracts/` にある。
 
-処理の流れと設計判断（Python を sidecar にした理由など）は [`ai_docs/architecture.md`](ai_docs/architecture.md) にある。
+- ディレクトリ構成・処理の流れ・設計判断: [`ai_docs/architecture.md`](ai_docs/architecture.md)
+- Issue 駆動で開発を始める手順: [`docs/setup-guide.md`](docs/setup-guide.md)
 
 ### コマンドを増やす手順
 
@@ -99,6 +70,26 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 2. `python/src/sidecar/` に処理を書き、`protocol.py` の `HANDLERS` に登録する
 3. `src-tauri/src/commands.rs` にコマンドを書き、`lib.rs` の `generate_handler!` に登録する
 4. `src/api.ts` に呼び出しと応答の型ガードを書く
+
+## サブエージェントで 3 言語をまとめて変更する
+
+Claude Code への指示の先頭に接頭辞を付けると、言語ごとの担当サブエージェントに並行して任せられる。手順は `CLAUDE.md` の「サブエージェントへの委譲」にある。
+
+```text
+all: テキスト集計に段落数を追加して画面に表示して
+py,rs: 標準エラーに出すログの形式を揃えて
+ts: 集計結果の表示を表形式にして
+```
+
+検証は次のコマンドでまとめて実行できる。`run check` の内容は `npm run check` と同じで、失敗と未検証（ツールがないなど）を言語とタスクごとに分けて表示する。
+
+```bash
+uv run --no-project .claude/poly/poly.py run check                # 3 言語の検証
+uv run --no-project .claude/poly/poly.py run check --lang python  # 言語を限定
+uv run --no-project .claude/poly/poly.py doctor                   # 設定の食い違いを検査
+```
+
+`package.json` の `check:*` を変えたら、`.claude/poly/languages.json` も合わせる。言語を増やすときは、`languages.json`、`.claude/agents/<言語>-engineer.md`、`CLAUDE.md` の表に追加し、`doctor` で確認する。
 
 ## CI と配布物のビルド
 
@@ -109,6 +100,14 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 | `claude-code-support.yml` | `claude/` ブランチの PR | ラベル付けと関連 Issue への通知 |
 
 private リポジトリでは Actions の無料枠を消費し、Windows と macOS は Linux より消費が大きい。そのため `build.yml` は PR では動かない。
+
+## ガードレール
+
+言語ごとの禁止事項と必須事項を `.claude/rules/` に分けて置いている。各ファイルの先頭の `paths` に一致するファイルを Claude Code が読み書きしたときだけ読み込まれるため、`CLAUDE.md` には参照だけを書く（`@` で取り込むと、対象外の作業でも毎回読み込まれる）。
+
+- ディレクトリ構成を変えたら `paths` も直す。一致しなくなったガードレールは、エラーが出ないまま読み込まれなくなる
+- 使わない言語のファイルは削除し、`CLAUDE.md` の表からも外す
+- 規則を変えたら、ファイル内のバージョンと変更履歴も更新する
 
 ## 補足
 
