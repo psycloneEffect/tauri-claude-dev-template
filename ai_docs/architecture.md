@@ -51,7 +51,6 @@ TODO: このアプリが何をするか（1〜3 行）。
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── ai_docs/                   # Claude Code に渡す文脈と作業成果物
-├── docs/                      # セットアップガイド
 ├── scripts/bootstrap-repo.sh  # ラベルと ruleset を作る
 └── CLAUDE.md
 ```

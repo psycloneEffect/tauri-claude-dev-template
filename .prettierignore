@@ -5,7 +5,6 @@ python/
 src-tauri/target/
 src-tauri/gen/
 ai_docs/
-docs/
 .github/ISSUE_TEMPLATE/
 README.md
 CLAUDE.md

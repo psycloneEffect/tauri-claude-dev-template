@@ -16,6 +16,8 @@ cd <新しいリポジトリ名>
 
 GitHub の画面から作る場合は「Use this template」→「Create a new repository」を使い、その後 `./scripts/bootstrap-repo.sh` を実行する。
 
+ruleset は、デフォルトブランチへの変更に PR と承認 1 件を必須にし、ブランチの削除と force push を禁止する（Repository admin は bypass できる）。CI も必須にするなら、`required_status_checks` にコンテキスト `lint-and-test` を追加する。
+
 ### 作成後に書き換えるところ
 
 - [ ] `src-tauri/tauri.conf.json` の `productName`・`identifier`（逆ドメイン形式。公開後は変えない）・ウィンドウの `title`
@@ -62,7 +64,7 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 画面は `src/`（TypeScript）、アプリ本体は `src-tauri/`（Rust）、計算処理は `python/`（Python）、言語間でやり取りするデータの例は `contracts/` にある。
 
 - ディレクトリ構成・処理の流れ・設計判断: [`ai_docs/architecture.md`](ai_docs/architecture.md)
-- Issue 駆動で開発を始める手順: [`docs/setup-guide.md`](docs/setup-guide.md)
+- Issue 駆動で開発を進める手順: [下の節](#issue-駆動で開発を進める)
 
 ### コマンドを増やす手順
 
@@ -70,6 +72,15 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 2. `python/src/sidecar/` に処理を書き、`protocol.py` の `HANDLERS` に登録する
 3. `src-tauri/src/commands.rs` にコマンドを書き、`lib.rs` の `generate_handler!` に登録する
 4. `src/api.ts` に呼び出しと応答の型ガードを書く
+
+## Issue 駆動で開発を進める
+
+1. Issue テンプレートから Issue を作り、スコープ境界（変更してよいパスといけないパス）と完了条件を書く
+2. リポジトリのルートで `claude` を起動し、Issue を渡す（例: 「Issue #1 を読んで、`claude/` で始まるブランチで作業し、PR を作って」）
+3. PR ができると、`claude-code-support.yml` がラベルを付け、本文の `Closes #1` の Issue に通知する（`claude/` で始まるブランチだけが対象）
+4. CI が通り、変更がスコープ境界に収まっていることを確認してからマージする
+
+Claude Code はプロジェクトの文脈を `ai_docs/` から読む。構成・規約・用語が変わったら、ここも更新する。
 
 ## サブエージェントで 3 言語をまとめて変更する
 
