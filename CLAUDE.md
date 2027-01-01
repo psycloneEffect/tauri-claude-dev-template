@@ -43,3 +43,31 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 - `npm run check:web` が成功（tsc・ESLint・Prettier・Vitest・Vite build）
 - `npm run check:python` が成功（Ruff・mypy・pytest）
 - `npm run check:rust` が成功（sidecar のビルド・rustfmt・Clippy・cargo test）
+
+## サブエージェントへの委譲
+
+この節はメインの会話（司令塔）向け。**サブエージェントとして呼ばれている場合は委譲せず、渡された仕事だけを自分で行う。**
+
+指示の先頭の接頭辞で、対象の言語を指定できる。`py,rs:` のように組み合わせてもよい。接頭辞がなければ、変更が必要なファイルから判断する。
+
+| 接頭辞 | 担当パス | エージェント |
+| --- | --- | --- |
+| `py:` | `python/` | `python-engineer` |
+| `rs:` | `src-tauri/` | `rust-engineer` |
+| `ts:` | `index.html`・`src/`・`test/`・`scripts/*.js`・ルートの設定 | `typescript-engineer` |
+| `all:` | 上のすべて | 該当するもの |
+
+言語をまたぐ役割として、契約を決める `contract-architect` と、食い違いを探す `cross-language-reviewer` がある。
+
+1. **契約**: `contracts/` の形が変わる場合だけ、先に `contract-architect` に更新させる。終わるまで実装を始めない
+2. **委譲**: 互いに依存しない担当は 1 つのメッセージで同時に起動する。同じファイルを複数の担当に編集させない
+3. **検証**: 全員の完了後、`uv run --no-project .claude/poly/poly.py run check --lang <python|rust|typescript ...>` を自分で実行する。担当の報告だけで合格としない
+4. **レビュー**: 契約を変えた場合や、2 言語以上で同じ仕様を実装した場合は `cross-language-reviewer` に確認させる
+5. **差し戻し**: 失敗や指摘は、具体的な出力を添えて該当する担当に戻す。同じ問題が 2 回直らなければ、止めて状況を伝える
+6. **報告**: 言語ごとの変更、検証結果、残った課題をまとめる
+
+サブエージェントにはこの会話が見えない。毎回、目的・担当パス・従うべき契約・完了条件・対象外（他の担当が並行して変えているもの）を渡す。
+
+1 言語の数行で済む修正や、コードについての質問は、委譲せずに直接対応してよい。
+
+`poly.py` の終了コードは 0 = 合格、1 = 失敗、2 = 未検証あり。`UNVERIFIED` は確認できていない状態なので、合格として報告しない。

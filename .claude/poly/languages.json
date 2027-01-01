@@ -1,0 +1,46 @@
+{
+  "python": {
+    "prefix": "py",
+    "agent": "python-engineer",
+    "markers": ["pyproject.toml"],
+    "check": ["lint", "format-check", "typecheck", "test"],
+    "tasks": {
+      "format": ["uv", "run", "--locked", "ruff", "format"],
+      "format-check": ["uv", "run", "--locked", "ruff", "format", "--check"],
+      "lint": ["uv", "run", "--locked", "ruff", "check"],
+      "typecheck": ["uv", "run", "--locked", "mypy"],
+      "test": ["uv", "run", "--locked", "pytest"]
+    },
+    "unverified_exit_codes": { "test": [5] }
+  },
+  "rust": {
+    "prefix": "rs",
+    "agent": "rust-engineer",
+    "markers": ["Cargo.toml"],
+    "setup": {
+      "command": ["npm", "run", "sidecar:build"],
+      "before": ["lint", "test"]
+    },
+    "check": ["format-check", "lint", "test"],
+    "tasks": {
+      "format": ["cargo", "fmt"],
+      "format-check": ["cargo", "fmt", "--check"],
+      "lint": ["cargo", "clippy", "--all-targets", "--locked", "--", "-D", "warnings"],
+      "test": ["cargo", "test", "--locked"]
+    }
+  },
+  "typescript": {
+    "prefix": "ts",
+    "agent": "typescript-engineer",
+    "markers": ["package.json"],
+    "check": ["typecheck", "lint", "format-check", "test", "build"],
+    "tasks": {
+      "format": ["{pm}", "run", "format"],
+      "format-check": ["{pm}", "run", "format:check"],
+      "lint": ["{pm}", "run", "lint"],
+      "typecheck": ["{pm}", "run", "typecheck"],
+      "test": ["{pm}", "run", "test"],
+      "build": ["{pm}", "run", "vite:build"]
+    }
+  }
+}
