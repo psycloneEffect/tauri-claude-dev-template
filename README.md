@@ -59,43 +59,10 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 
 ## 構成
 
-```text
-.
-├── index.html / src/          # 画面（TypeScript）
-├── test/                      # 画面のテスト
-├── src-tauri/
-│   ├── src/commands.rs        # 画面から呼ぶコマンド
-│   ├── src/sidecar.rs         # Python との通信
-│   ├── src/error.rs           # 画面に返すエラー
-│   ├── tests/sidecar.rs       # 実際の sidecar を使う結合テスト
-│   ├── capabilities/          # 画面に与える権限
-│   ├── icons/
-│   └── tauri.conf.json
-├── python/
-│   ├── src/sidecar/           # 計算処理（パッケージ名 sidecar）
-│   ├── tests/
-│   ├── entry.py               # PyInstaller の入口
-│   └── pyproject.toml / uv.lock
-├── contracts/                 # 言語間でやり取りする JSON の例（3 言語のテストが読む）
-├── scripts/build-sidecar.js   # Python を実行ファイルにして src-tauri/binaries/ に置く
-├── package.json / vite.config.ts / tsconfig.json / eslint.config.js
-├── rust-toolchain.toml
-├── .claude/
-│   ├── agents/                # 言語ごとの担当などのサブエージェント
-│   └── poly/                  # 3 言語の検証をまとめて実行するスクリプト
-├── .github/
-│   ├── ISSUE_TEMPLATE/        # 開発・バグ・調査・RFC・移行
-│   ├── workflows/             # ci.yml / claude-code-support.yml
-│   ├── dependabot.yml
-│   └── pull_request_template.md
-├── ai_docs/                   # Claude Code に渡す文脈と作業成果物
-├── docs/                      # ワークフローのガイドと Issue 例
-├── scripts/bootstrap-repo.sh  # ラベルと ruleset を作る
-├── .claude/rules/             # 言語ごとのガードレール（対象のファイルを扱うときに読み込まれる）
-└── CLAUDE.md
-```
+画面は `src/`（TypeScript）、アプリ本体は `src-tauri/`（Rust）、計算処理は `python/`（Python）、言語間でやり取りするデータの例は `contracts/` にある。
 
-処理の流れと設計判断（Python を sidecar にした理由など）は [`ai_docs/architecture.md`](ai_docs/architecture.md) にある。
+- ディレクトリ構成・処理の流れ・設計判断: [`ai_docs/architecture.md`](ai_docs/architecture.md)
+- Issue 駆動で開発を始める手順: [`docs/setup-guide.md`](docs/setup-guide.md)
 
 ### コマンドを増やす手順
 

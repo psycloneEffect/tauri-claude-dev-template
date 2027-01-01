@@ -43,16 +43,16 @@ TODO: このアプリが何をするか（1〜3 行）。
 ├── rust-toolchain.toml
 ├── .claude/
 │   ├── agents/                # 言語ごとの担当などのサブエージェント
-│   └── poly/                  # 3 言語の検証をまとめて実行するスクリプト
+│   ├── poly/                  # 3 言語の検証をまとめて実行するスクリプト
+│   └── rules/                 # 言語ごとのガードレール（対象のファイルを扱うときに読み込まれる）
 ├── .github/
 │   ├── ISSUE_TEMPLATE/        # 開発・バグ・調査・RFC・移行
-│   ├── workflows/             # ci.yml / claude-code-support.yml
+│   ├── workflows/             # ci.yml / build.yml / claude-code-support.yml
 │   ├── dependabot.yml
 │   └── pull_request_template.md
 ├── ai_docs/                   # Claude Code に渡す文脈と作業成果物
-├── docs/                      # ワークフローのガイドと Issue 例
+├── docs/                      # セットアップガイド
 ├── scripts/bootstrap-repo.sh  # ラベルと ruleset を作る
-├── .claude/rules/             # 言語ごとのガードレール（対象のファイルを扱うときに読み込まれる）
 └── CLAUDE.md
 ```
 
