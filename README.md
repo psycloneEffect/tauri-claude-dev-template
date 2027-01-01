@@ -91,6 +91,7 @@ npm run format         # TypeScript の整形（Rust は cargo fmt、Python は 
 ├── ai_docs/                   # Claude Code に渡す文脈と作業成果物
 ├── docs/                      # ワークフローのガイドと Issue 例
 ├── scripts/bootstrap-repo.sh  # ラベルと ruleset を作る
+├── .claude/rules/             # 言語ごとのガードレール（対象のファイルを扱うときに読み込まれる）
 └── CLAUDE.md
 ```
 
@@ -132,6 +133,14 @@ uv run --no-project .claude/poly/poly.py doctor                   # 設定の食
 | `claude-code-support.yml` | `claude/` ブランチの PR | ラベル付けと関連 Issue への通知 |
 
 private リポジトリでは Actions の無料枠を消費し、Windows と macOS は Linux より消費が大きい。そのため `build.yml` は PR では動かない。
+
+## ガードレール
+
+言語ごとの禁止事項と必須事項を `.claude/rules/` に分けて置いている。各ファイルの先頭の `paths` に一致するファイルを Claude Code が読み書きしたときだけ読み込まれるため、`CLAUDE.md` には参照だけを書く（`@` で取り込むと、対象外の作業でも毎回読み込まれる）。
+
+- ディレクトリ構成を変えたら `paths` も直す。一致しなくなったガードレールは、エラーが出ないまま読み込まれなくなる
+- 使わない言語のファイルは削除し、`CLAUDE.md` の表からも外す
+- 規則を変えたら、ファイル内のバージョンと変更履歴も更新する
 
 ## 補足
 

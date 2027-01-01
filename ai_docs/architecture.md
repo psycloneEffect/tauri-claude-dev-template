@@ -52,6 +52,7 @@ TODO: このアプリが何をするか（1〜3 行）。
 ├── ai_docs/                   # Claude Code に渡す文脈と作業成果物
 ├── docs/                      # ワークフローのガイドと Issue 例
 ├── scripts/bootstrap-repo.sh  # ラベルと ruleset を作る
+├── .claude/rules/             # 言語ごとのガードレール（対象のファイルを扱うときに読み込まれる）
 └── CLAUDE.md
 ```
 
