@@ -54,7 +54,6 @@ gh project create --owner "@me" --title "Claude Code Tasks"
 | `architecture.md` | 技術スタック、ディレクトリ構成、処理の流れ、設計原則、制約 |
 | `coding_standards.md` | 言語ごとの規約は記入済み。プロジェクト固有のルールを追記する |
 | `glossary.md` | ドメイン用語、略語、コード上の名前との対応 |
-| `migration_guide.md` | 移行作業が発生したら `migration_guide.md.template` からコピーして作る |
 
 ```bash
 git add ai_docs CLAUDE.md
@@ -64,9 +63,9 @@ git commit -m "docs(ai-docs): customize for project"
 ## ステップ5: 動作確認
 
 1. Issue テンプレート（例: 「⚙️ 汎用開発タスク」）から Issue を作る
-2. Claude Code で Issue を読ませて作業させる（例: `gh issue view 1` の内容を渡す）
-3. `claude/` で始まるブランチから PR を作ると、`claude-code-support.yml` がラベルを付け、本文の `Closes #1` の Issue に通知する
-4. CI（`lint-and-test`）が通ることを確認する
+2. リポジトリのルートで `claude` を起動し、Issue を渡す（例: 「Issue #1 を読んで、`claude/` で始まるブランチで作業し、PR を作って」）
+3. PR ができると、`claude-code-support.yml` がラベルを付け、本文の `Closes #1` の Issue に通知する（`claude/` で始まるブランチだけが対象）
+4. CI（`lint-and-test`）が通り、変更が Issue のスコープ境界に収まっていることを確認してからマージする
 
 ## トラブルシューティング
 
@@ -87,9 +86,3 @@ Issue の「制約・注意事項」で、読むべきファイルを明示す�
 ### CI が失敗する
 
 `CLAUDE.md` の「完了の条件」にあるコマンドをローカルで実行し、同じエラーが出るか確認する。
-
-## 次のステップ
-
-- [クイックスタート](quickstart.md)
-- [ベストプラクティス](best-practices.md)
-- [サンプル Issue](examples/example-issue-migration.md)

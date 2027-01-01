@@ -15,7 +15,6 @@ Claude Codeに**プロジェクト固有の文脈**を理解させるための�
 | `architecture.md` | システムアーキテクチャの概要 | 🔴 必須 |
 | `coding_standards.md` | プロジェクトのコーディング規約 | 🔴 必須 |
 | `glossary.md` | 用語集・略語集 | 🔴 必須 |
-| `migration_guide.md` | バージョン移行時のガイドライン（必要時に `.template` から作成） | 🟡 任意 |
 
 ### 📁 作業成果物
 
@@ -31,11 +30,6 @@ Claude Codeに**プロジェクト固有の文脈**を理解させるための�
 
 `coding_standards.md` は Tauri（TypeScript + Rust + Python） 向けに記入済み。プロジェクトに合わせて追記・修正する。
 `architecture.md`・`glossary.md` は `TODO` の箇所をプロジェクトの内容に書き換える。
-`migration_guide.md` は移行作業が発生したときに、テンプレートをコピーして作る:
-
-```bash
-cp ai_docs/migration_guide.md.template ai_docs/migration_guide.md
-```
 
 ### 2. 継続的な更新
 
