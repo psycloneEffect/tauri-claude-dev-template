@@ -8,6 +8,21 @@ Tauri（TypeScript + Rust + Python） プロジェクト。<!-- TODO: 何を作�
 - `ai_docs/coding_standards.md`: コーディング規約
 - `ai_docs/glossary.md`: ドメイン用語
 
+## ガードレール
+
+言語ごとの禁止事項と必須事項は `.claude/rules/` にある。Claude Code は、対象のファイルを読み書きしたときに該当するものを自動で読み込む。
+
+| ファイル | 対象 |
+| --- | --- |
+| `.claude/rules/tauri.md` | `src-tauri/`・`src/`（IPC・権限・CSP・配布） |
+| `.claude/rules/rust.md` | `src-tauri/` の Rust |
+| `.claude/rules/typescript.md` | `src/`・`test/`・`scripts/*.js`・ルートの設定 |
+| `.claude/rules/python.md` | `python/` |
+
+- まだ読み込まれていなければ（設計だけをするとき、シェルでファイルを書き換えるときなど）、作業の前に該当するファイルを読む
+- ガードレールがこのファイルや `ai_docs/coding_standards.md` と食い違うときは、このファイルと `coding_standards.md` を優先する。ただし Prohibited（禁止事項）は、ユーザーの明示的な指示がない限り緩めない
+- 詳しい規則はここに書き足さず、`.claude/rules/` の該当するファイルを直す
+
 ## コマンド
 
 ```bash
