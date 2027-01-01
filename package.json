@@ -1,5 +1,5 @@
 {
-  "name": "tauri-ai-dev-template",
+  "name": "tauri-claude-dev-template",
   "version": "0.1.0",
   "private": true,
   "description": "AI駆動開発用 Tauri（TypeScript + Rust + Python）テンプレート",
